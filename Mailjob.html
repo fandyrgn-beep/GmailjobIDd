@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GmailjobID - Platform & Admin Executive</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(23, 31, 50, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary-accent: #6366f1;
+            --gold-accent: #f59e0b;
+            --green-accent: #10b981;
+            --red-accent: #ef4444;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #764ba2;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .slide-up { animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden { display: none !important; }
+
+        /* ================= AUTH STYLES ================= */
+        .auth-wrapper {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            transition: opacity 0.3s ease;
+        }
+
+        .auth-container { width: 100%; max-width: 400px; }
+        .logo-container { text-align: center; margin-bottom: 15px; }
+
+        .logo-icon {
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .header-text { text-align: center; color: white; margin-bottom: 20px; }
+        .header-text h1 { font-size: 24px; font-weight: 700; }
+        .header-text p { font-size: 13px; opacity: 0.9; }
+
+        .card {
+            background: white;
+            padding: 22px 18px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-title { font-weight: 700; font-size: 18px; margin-bottom: 4px; color: #333; }
+        .card-subtitle { font-size: 12px; color: #666; margin-bottom: 18px; }
+
+        .form-group-usr { margin-bottom: 15px; }
+        .form-group-usr label { display: block; font-size: 12px; color: #777; margin-bottom: 6px; font-weight: 600; }
+
+        .input-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 14px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .input-box input, .input-box select {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1.5px solid #222;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            background: white;
+        }
+
+        .input-box select { appearance: none; cursor: pointer; }
+        .input-hint { font-size: 10px; color: #888; margin-top: 4px; }
+
+        .captcha-box {
+            border: 1px solid #e0e0e0;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .captcha-left { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #444; }
+        .captcha-left input { width: 18px; height: 18px; cursor: pointer; }
+        .captcha-logo { text-align: center; font-size: 9px; color: #888; }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn:active { transform: scale(0.97); }
+        .btn-dark { background: #2b2b36; color: white; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(90deg, #667eea, #764ba2); color: white; }
+
+        .switch-text { text-align: center; font-size: 12px; color: #666; margin-top: 15px; }
+        .switch-text a { color: #667eea; text-decoration: none; font-weight: 600; cursor: pointer; }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 11px;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: -8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .footer { text-align: center; color: white; font-size: 11px; margin-top: 20px; opacity: 0.8; }
+
+        /* ================= USER DASHBOARD STYLES ================= */
+        .dashboard-wrapper {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 85px;
+        }
+
+        .dash-topbar {
+            background: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .dash-topbar .title { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #333; }
+        .user-section { display: flex; align-items: center; gap: 12px; }
+        .user-info { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #333; }
+        .status-dot { color: #25D366; font-weight: bold; }
+
+        .logout-top-btn {
+            background: #ffebee;
+            color: #e53935;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dash-body { padding: 15px; flex: 1; }
+
+        .welcome-box {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .welcome-box h3 { font-size: 16px; color: #222; }
+        .welcome-box p { font-size: 12px; color: #666; margin-top: 4px; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .summary-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .icon-wrapper-green {
+            background-color: #e6f9f0;
+            color: #10b981;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .icon-wrapper-blue {
+            background-color: #eef2ff;
+            color: #3b82f6;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .icon-wrapper-teal {
+            background-color: #e0f2fe;
+            color: #0284c7;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .icon-wrapper-orange {
+            background-color: #fff7ed;
+            color: #f97316;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .eye-icon {
+            color: #cbd5e1;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .summary-val {
+            font-size: 16px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .summary-val .email-count {
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .summary-lbl {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .reward-box {
+            background: white;
+            padding: 14px 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reward-left { display: flex; align-items: center; gap: 12px; }
+        .reward-icon {
+            background: rgba(255, 190, 11, 0.15);
+            color: #ffbe0b;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+        .reward-text .label { font-size: 11px; color: #777; font-weight: 600; }
+        .reward-text .amount { font-size: 15px; font-weight: 700; color: #25D366; margin-top: 2px; }
+
+        .balance-box {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .balance-box .label { font-size: 11px; color: #777; font-weight: 600; }
+        .balance-box .amount { font-size: 20px; font-weight: 700; color: #111; margin: 4px 0 12px; }
+
+        .balance-btns {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .btn-dash {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #5c6bc0;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resep-card {
+            background: white;
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .resep-card h4 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .account-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-info { font-size: 12px; }
+        .account-info strong { display: block; font-size: 13px; color: #111; }
+        .account-info span { color: #666; font-size: 11px; }
+
+        .btn-delete-acc {
+            color: #e53935;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 75px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            border-top: 1px solid #f0f0f5;
+            z-index: 9999;
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #4b5162;
+            font-size: 12px;
+            font-weight: 500;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .nav-icon-box {
+            width: 52px;
+            height: 32px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-link i { font-size: 20px; }
+        .nav-link.active { color: #4f46e5; font-weight: 600; }
+        .nav-link.active .nav-icon-box { background-color: #eef2ff; }
+
+        .rules-card { background: white; padding: 20px 16px; border-radius: 20px; margin-bottom: 15px; }
+        .rules-title { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .rule-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 13.5px; color: #333; line-height: 1.4; }
+        .highlight-badge { background: #eef2ff; color: #5c6bc0; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+        .email-format-box { background: #f8f9fa; border: 1px solid #e9ecef; padding: 12px 14px; border-radius: 12px; font-family: monospace; font-size: 13px; margin: 10px 0; word-break: break-all; }
+        .btn-copy-email { width: 100%; padding: 12px; background: white; border: 1px solid #e2e8f0; border-radius: 12px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        .email-row { margin-bottom: 12px; position: relative; }
+        .email-row input.is-invalid { border-color: #e53935 !important; background-color: #ffebee; }
+        .error-tag { color: #e53935; font-size: 10px; font-weight: 600; margin-top: 4px; display: none; }
+
+        .reward-summary-card {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 14px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .sub-tab-container { display: flex; background: #eef2ff; padding: 4px; border-radius: 12px; margin-bottom: 15px; }
+
+        .sub-tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 600;
+            color: #5c6bc0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .sub-tab-btn.active { background: white; color: #4f46e5; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+        .history-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .history-item .header-h { display: flex; justify-content: space-between; font-size: 12px; color: #666; margin-bottom: 8px; }
+        .status-badge-pending { background: #fffbe6; color: #d48806; border: 1px solid #ffe58f; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+        .status-badge-success { background: #e6fffa; color: #047857; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+        .status-badge-danger { background: #ffebee; color: #e53935; border: 1px solid #ffcdd2; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+
+        /* ================= ADMIN DASHBOARD STYLES ================= */
+        .admin-wrapper {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            width: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(245, 158, 11, 0.1) 0%, transparent 40%);
+        }
+
+        .sidebar {
+            width: 260px;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: #fff; }
+        .brand-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--gold-accent), var(--primary-accent));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .menu-list { margin-top: 30px; list-style: none; }
+        .menu-item { margin-bottom: 8px; }
+        .menu-link {
+            display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+            color: var(--text-muted); text-decoration: none; border-radius: 10px;
+            font-weight: 500; font-size: 14px; transition: all 0.3s ease; cursor: pointer;
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background: rgba(99, 102, 241, 0.15); color: #fff; border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .main-content {
+            flex: 1; padding: 30px; margin-left: 260px; overflow-y: auto; width: calc(100% - 260px);
+        }
+
+        .tab-page { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-page.active { display: block; }
+
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 15px; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .mobile-toggle {
+            display: none; background: var(--card-bg); border: 1px solid var(--border-color);
+            color: #fff; padding: 10px; border-radius: 10px; font-size: 18px; cursor: pointer;
+        }
+
+        .admin-profile {
+            display: flex; align-items: center; gap: 12px; background: var(--card-bg);
+            padding: 8px 16px; border-radius: 30px; border: 1px solid var(--border-color);
+        }
+
+        .avatar {
+            width: 35px; height: 35px; border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;
+        }
+
+        .config-banner {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+            padding: 16px 20px; margin-bottom: 25px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 15px;
+        }
+
+        .config-actions { display: flex; gap: 12px; }
+        .btn-config {
+            background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+        }
+        .btn-config:hover { background: var(--primary-accent); box-shadow: 0 0 12px rgba(99, 102, 241, 0.4); }
+
+        .stats-grid-adm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card-adm {
+            background: var(--card-bg); border: 1px solid var(--border-color); backdrop-filter: blur(12px);
+            padding: 20px; border-radius: 16px; position: relative; overflow: hidden; transition: transform 0.2s;
+        }
+        .stat-card-adm.clickable { cursor: pointer; }
+        .stat-card-adm.clickable:hover { transform: translateY(-3px); }
+        .stat-card-adm::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--primary-accent), transparent);
+        }
+
+        .card-table {
+            background: var(--card-bg); border: 1px solid var(--border-color); backdrop-filter: blur(12px);
+            border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 25px;
+        }
+
+        .section-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .table-responsive { width: 100%; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; white-space: nowrap; }
+        th { color: var(--text-muted); padding: 14px 16px; border-bottom: 1px solid var(--border-color); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+        td { padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.03); color: var(--text-main); }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--green-accent); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-warning { background: rgba(245, 158, 11, 0.15); color: var(--gold-accent); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .otp-code-badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            border: 1px dashed rgba(99, 102, 241, 0.6);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .btn-action-group { display: flex; gap: 8px; }
+        .btn-act { border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .btn-approve { background: rgba(16, 185, 129, 0.2); color: var(--green-accent); border: 1px solid rgba(16, 185, 129, 0.4); }
+        .btn-approve:hover { background: var(--green-accent); color: #fff; }
+        .btn-reject { background: rgba(239, 68, 68, 0.2); color: var(--red-accent); border: 1px solid rgba(239, 68, 68, 0.4); }
+        .btn-reject:hover { background: var(--red-accent); color: #fff; }
+        .btn-send-money { background: rgba(245, 158, 11, 0.2); color: var(--gold-accent); border: 1px solid rgba(245, 158, 11, 0.4); }
+        .btn-send-money:hover { background: var(--gold-accent); color: #000; }
+
+        .user-cell { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .user-avatar-small { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--gold-accent); }
+        .bank-info { display: flex; flex-direction: column; }
+        .bank-name { font-weight: 700; color: #fff; }
+
+        .clickable-row { cursor: pointer; transition: background 0.2s; }
+        .clickable-row:hover { background: rgba(99, 102, 241, 0.12); }
+
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 20000;
+            align-items: center; justify-content: center;
+        }
+
+        .modal-content {
+            background: #171f32; border: 1px solid var(--border-color); padding: 24px;
+            border-radius: 16px; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .email-list-container { max-height: 250px; overflow-y: auto; margin-bottom: 15px; padding-right: 5px; }
+        .account-item-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .account-item-card .acc-num { font-size: 11px; color: var(--gold-accent); font-weight: 700; }
+        .account-item-card .acc-detail { font-size: 13px; }
+        .account-item-card .acc-detail span { display: block; }
+
+        .form-group-adm { margin-bottom: 15px; }
+        .form-group-adm label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+        .form-group-adm input, .form-group-adm select, .form-group-adm textarea { width: 100%; padding: 10px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+        .form-group-adm select option { background: #171f32; color: #fff; }
+        .form-group-adm textarea { resize: vertical; min-height: 120px; }
+
+        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 999; }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -260px; height: 100vh; }
+            .sidebar.active { left: 0; }
+            .sidebar-overlay.active { display: block; }
+            .mobile-toggle { display: block; }
+            .main-content { margin-left: 0; width: 100%; padding: 16px; }
+            .admin-header h1 { font-size: 18px; }
+            .config-banner { flex-direction: column; align-items: flex-start; }
+            .config-actions { width: 100%; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 1. AUTHENTICATION SECTION ================= -->
+    <div class="auth-wrapper" id="auth-section">
+        <div class="auth-container">
+            <!-- LOGIN PAGE -->
+            <div id="login-page" class="slide-up">
+                <div class="logo-container">
+                    <div class="logo-icon"><i class="fab fa-whatsapp"></i></div>
+                </div>
+                <div class="header-text">
+                    <h1>Selamat Datang</h1>
+                    <p>Masuk ke Platform GmailjobID dan dapatkan cuannya</p>
+                </div>
+                <div class="card">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group-usr">
+                            <label>Username</label>
+                            <div class="input-box">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="login-username" placeholder="Masukkan username" required>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Password</label>
+                            <div class="input-box">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="login-password" placeholder="Masukkan password" required>
+                            </div>
+                        </div>
+                        <a class="forgot-link" onclick="showAuthPage('forgot-page')">Lupa Password?</a>
+                        <div class="captcha-box">
+                            <div class="captcha-left">
+                                <input type="checkbox" id="captcha-login" required>
+                                <label for="captcha-login">Saya bukan robot</label>
+                            </div>
+                            <div class="captcha-logo"><i class="fas fa-sync-alt"></i><br>reCAPTCHA</div>
+                        </div>
+                        <button type="submit" class="btn btn-dark">Masuk Sekarang <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                    <div class="switch-text">
+                        Belum punya akun? <br><br>
+                        <button class="btn btn-primary" onclick="showAuthPage('register-page')">Daftar Sekarang</button>
+                    </div>
+                </div>
+                <div class="footer">© 2026 GmailjobID. Platform Bisnis Terpercaya</div>
+            </div>
+
+            <!-- REGISTER PAGE -->
+            <div id="register-page" class="hidden">
+                <div class="logo-container">
+                    <div class="logo-icon"><i class="fab fa-whatsapp"></i></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Buat Akun Baru</div>
+                    <div class="card-subtitle">Gabung untuk mulai menggunakan GmailjobID</div>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group-usr">
+                            <label>Username</label>
+                            <div class="input-box">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="reg-username" placeholder="username" minlength="4" required>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Nomor Telepon / WhatsApp</label>
+                            <div class="input-box">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="reg-phone" placeholder="Contoh: 08123456789" required>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Password</label>
+                            <div class="input-box">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="reg-password" placeholder="minimal 6 karakter" minlength="6" required>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Konfirmasi Password</label>
+                            <div class="input-box">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="reg-confirm" placeholder="ulang password" required>
+                            </div>
+                        </div>
+                        <div class="captcha-box">
+                            <div class="captcha-left">
+                                <input type="checkbox" id="captcha-reg" required>
+                                <label for="captcha-reg">Saya bukan robot</label>
+                            </div>
+                            <div class="captcha-logo"><i class="fas fa-sync-alt"></i><br>reCAPTCHA</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Daftar Sekarang</button>
+                    </form>
+                    <div class="switch-text">
+                        Sudah punya akun? <a onclick="showAuthPage('login-page')">Masuk</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORGOT PASSWORD PAGE -->
+            <div id="forgot-page" class="hidden">
+                <div class="logo-container">
+                    <div class="logo-icon"><i class="fas fa-key"></i></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Lupa Password</div>
+                    <div class="card-subtitle" id="forgot-step-subtitle">Masukkan nomor telepon yang terdaftar untuk verifikasi.</div>
+                    
+                    <form id="form-forgot-step1" onsubmit="handleRequestOTP(event)">
+                        <div class="form-group-usr">
+                            <label>Nomor Telepon / WhatsApp Terdaftar</label>
+                            <div class="input-box">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="forgot-phone" placeholder="Contoh: 08123456789" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Minta Kode OTP</button>
+                    </form>
+
+                    <form id="form-forgot-step2" class="hidden" onsubmit="handleResetPasswordSubmit(event)">
+                        <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:8px; padding:10px; margin-bottom:12px; font-size:11px; color:#3b82f6;">
+                            <i class="fas fa-info-circle"></i> Kode verifikasi 6 digit acak telah dikirimkan. Silakan hubungi Admin atau cek dashboard admin untuk mengambil kodenya.
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Kode OTP 6 Digit</label>
+                            <div class="input-box">
+                                <i class="fas fa-shield-alt"></i>
+                                <input type="text" id="forgot-otp" placeholder="6 Digit Kode" maxlength="6" required style="letter-spacing: 3px; font-weight:700;">
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Password Baru</label>
+                            <div class="input-box">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="forgot-new-password" placeholder="minimal 6 karakter" minlength="6" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark"><i class="fas fa-check-circle"></i> Reset Password Sekarang</button>
+                    </form>
+
+                    <div class="switch-text">
+                        Kembali ke halaman <a onclick="showAuthPage('login-page')">Masuk</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= 2. DASHBOARD PENGGUNA (USER) ================= -->
+    <div class="dashboard-wrapper hidden" id="dashboard-section">
+        <div class="dash-topbar">
+            <div class="title"><i class="fas fa-check-circle" style="color:#5c6bc0"></i> Dashboard</div>
+            <div class="user-section">
+                <div class="user-info">
+                    <strong id="user-display">User</strong>
+                    <span class="status-dot">● Online</span>
+                </div>
+                <button class="logout-top-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </div>
+
+        <div class="dash-body">
+            <!-- TAB BERANDA -->
+            <div id="tab-beranda">
+                <div class="welcome-box">
+                    <h3>🎺 Halo, <span id="welcome-username">User</span>!</h3>
+                    <p>Selamat datang di dashboard GmailjobIDmailjob</p>
+                </div>
+
+                <div class="reward-box">
+                    <div class="reward-left">
+                        <div class="reward-icon"><i class="fas fa-gift"></i></div>
+                        <div class="reward-text">
+                            <div class="label">REWARD PER AKUN</div>
+                            <div class="amount" id="usr-reward-display">+ Rp3.500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOTAL BALANCE -->
+                <div class="balance-box">
+                    <div class="label">TOTAL BALANCE</div>
+                    <div class="amount" id="dash-balance-display">Rp0</div>
+                    <div class="balance-btns">
+                        <button class="btn-dash" onclick="switchToSaldoTab()"><i class="fas fa-wallet"></i> Withdraw Saldo</button>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div class="icon-wrapper-green">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <div class="summary-val" id="usr-stat-completed">0</div>
+                        <div class="summary-lbl">Tugas Selesai</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div class="icon-wrapper-blue">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <i class="far fa-eye eye-icon"></i>
+                        </div>
+                        <div class="summary-val" id="usr-stat-total-income">Rp 0</div>
+                        <div class="summary-lbl">Total Penghasilan</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div class="icon-wrapper-teal">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <i class="far fa-eye eye-icon"></i>
+                        </div>
+                        <div class="summary-val" id="usr-stat-available-balance">Rp 0</div>
+                        <div class="summary-lbl">Saldo Tersedia</div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <div class="icon-wrapper-orange">
+                                <i class="far fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="summary-val">
+                            <span id="usr-stat-pending-amount">Rp 0</span> 
+                            <span class="email-count" id="usr-stat-pending-count">(0)</span>
+                        </div>
+                        <div class="summary-lbl">Menunggu Verifikasi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB SETORAN -->
+            <div id="tab-setoran" class="hidden">
+                <div class="rules-card">
+                    <div class="rules-title"><i class="fas fa-shield-alt"></i> Aturan Setoran</div>
+                    <div id="usr-rules-container"></div>
+                </div>
+
+                <div class="resep-card">
+                    <h4><i class="fas fa-cloud-upload-alt" style="color:#5c6bc0"></i> Form Setoran Email</h4>
+                    <form id="form-setoran" onsubmit="handleFormSetoranSubmit(event)">
+                        <div id="email-inputs-container">
+                            <div class="email-row">
+                                <div class="input-box">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" class="setoran-email-input" placeholder="Masukkan Email Ke-1" oninput="handleEmailInput(this)" required>
+                                </div>
+                                <div class="error-tag"><i class="fas fa-exclamation-circle"></i> Email ini duplikat (sama dengan input lain)</div>
+                            </div>
+                        </div>
+
+                        <div class="reward-summary-card">
+                            <div>
+                                <span style="font-size: 11px; color: #555; display: block;">Total Akun Valid</span>
+                                <strong id="valid-account-count" style="font-size: 15px; color: #333;">0 Akun</strong>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 11px; color: #555; display: block;">Estimasi Reward</span>
+                                <strong id="total-reward-calculated" style="font-size: 16px; color: #25D366;">Rp0</strong>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-submit-setoran"><i class="fas fa-paper-plane"></i> Konfirmasi Setoran</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB SALDO -->
+            <div id="tab-saldo" class="hidden">
+                <div class="balance-box">
+                    <div class="label">SALDO SAAT INI</div>
+                    <div class="amount" id="tab-balance-display">Rp0</div>
+                </div>
+
+                <div class="resep-card" id="card-tambah-rekening">
+                    <h4><i class="fas fa-plus-circle" style="color:#5c6bc0"></i> Tambah Metode Pembayaran</h4>
+                    <form onsubmit="handleSaveAccount(event)">
+                        <div class="form-group-usr">
+                            <label>Metode Pembayaran</label>
+                            <div class="input-box">
+                                <i class="fas fa-credit-card"></i>
+                                <select id="acc-method" required>
+                                    <option value="" disabled selected>Pilih Payment</option>
+                                    <option value="DANA">DANA</option>
+                                    <option value="OVO">OVO</option>
+                                    <option value="GOPAY">GOPAY</option>
+                                    <option value="BCA">BANK BCA</option>
+                                    <option value="BRI">BANK BRI</option>
+                                    <option value="MANDIRI">BANK MANDIRI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Nomor / Rekening Tujuan</label>
+                            <div class="input-box">
+                                <i class="fas fa-list-ol"></i>
+                                <input type="number" id="acc-number" placeholder="Contoh: 08123456789" required>
+                            </div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Nama Pemilik</label>
+                            <div class="input-box">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="acc-holder" placeholder="Nama Sesuai Rekening" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Rekening</button>
+                    </form>
+                </div>
+
+                <div class="resep-card">
+                    <h4><i class="fas fa-hand-holding-usd" style="color:#25D366"></i> Penarikan Saldo (Withdraw)</h4>
+                    <form onsubmit="handleWithdraw(event)">
+                        <div class="form-group-usr">
+                            <label>Nominal Penarikan</label>
+                            <div class="input-box">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <input type="number" id="wd-amount" placeholder="Min Rp5.000" min="5000" required>
+                            </div>
+                            <div class="input-hint" id="wd-min-hint">Minimal: Rp5.000</div>
+                        </div>
+                        <div class="form-group-usr">
+                            <label>Pilih Metode Pembayaran Tujuan</label>
+                            <div class="input-box">
+                                <i class="fas fa-wallet"></i>
+                                <select id="wd-account-select" required></select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark"><i class="fas fa-paper-plane"></i> Tarik Saldo</button>
+                    </form>
+                </div>
+
+                <div class="resep-card">
+                    <h4>
+                        <span><i class="fas fa-university" style="color:#5c6bc0"></i> Rekening Tersimpan</span>
+                        <span id="account-count-badge" style="font-size:12px; color:#888;">(0/3)</span>
+                    </h4>
+                    <div id="accounts-list-container"></div>
+                </div>
+            </div>
+
+            <!-- TAB RULES -->
+            <div id="tab-rules" class="hidden">
+                <div class="rules-card">
+                    <div class="rules-title"><i class="fas fa-shield-alt"></i> Aturan Utama</div>
+                    <div id="usr-rules-tab-container"></div>
+                    <div style="font-size: 13px; color: #666; font-weight: 600; margin-top: 18px;">Contoh format email</div>
+                    <div class="email-format-box" id="sample-email-text">nacadisuptosiregar78@gmail.com</div>
+                    <button class="btn-copy-email" onclick="copyEmailText()"><i class="far fa-copy"></i> Salin Contoh Email</button>
+                </div>
+            </div>
+
+            <!-- TAB RIWAYAT -->
+            <div id="tab-riwayat" class="hidden">
+                <div class="sub-tab-container">
+                    <button class="sub-tab-btn active" id="btn-sub-setoran" onclick="switchRiwayatSubTab('setoran')">
+                        <i class="fas fa-cloud-upload-alt"></i> Riwayat Setoran
+                    </button>
+                    <button class="sub-tab-btn" id="btn-sub-withdraw" onclick="switchRiwayatSubTab('withdraw')">
+                        <i class="fas fa-hand-holding-usd"></i> Riwayat Withdraw
+                    </button>
+                </div>
+
+                <div id="sub-riwayat-setoran">
+                    <div class="resep-card">
+                        <h4><i class="fas fa-history" style="color:#5c6bc0"></i> Riwayat Setoran Email</h4>
+                        <div id="pending-history-list"></div>
+                    </div>
+                </div>
+
+                <div id="sub-riwayat-withdraw" class="hidden">
+                    <div class="resep-card">
+                        <h4><i class="fas fa-file-invoice-dollar" style="color:#25D366"></i> Riwayat Penarikan Saldo</h4>
+                        <div id="withdraw-history-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-link active" onclick="switchDashboardTab('beranda', this)">
+                <div class="nav-icon-box"><i class="fas fa-home"></i></div>
+                <span>Beranda</span>
+            </a>
+            <a href="#" class="nav-link" id="nav-link-setoran" onclick="switchDashboardTab('setoran', this)">
+                <div class="nav-icon-box"><i class="fas fa-upload"></i></div>
+                <span>Setoran</span>
+            </a>
+            <a href="#" class="nav-link" onclick="switchDashboardTab('rules', this)">
+                <div class="nav-icon-box"><i class="fas fa-clipboard-list"></i></div>
+                <span>Rules</span>
+            </a>
+            <a href="#" class="nav-link" id="nav-link-riwayat" onclick="switchDashboardTab('riwayat', this)">
+                <div class="nav-icon-box"><i class="fas fa-history"></i></div>
+                <span>Riwayat</span>
+            </a>
+            <a href="#" class="nav-link" id="nav-link-saldo" onclick="switchDashboardTab('saldo', this)">
+                <div class="nav-icon-box"><i class="fas fa-wallet"></i></div>
+                <span>Saldo</span>
+            </a>
+        </div>
+    </div>
+
+
+    <!-- ================= 3. EXECUTIVE ADMIN DASHBOARD ================= -->
+    <div class="admin-wrapper hidden" id="admin-section">
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <div class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-icon"><i class="fas fa-crown" style="color:#fff"></i></div>
+                    <span>GmailjobID Admin</span>
+                </div>
+
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a class="menu-link active" onclick="switchPage(event, 'page-dashboard')"><i class="fas fa-chart-pie"></i> Executive Control</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="openAdminSendMoneyModal()"><i class="fas fa-paper-plane" style="color:var(--gold-accent);"></i> Kirim Saldo User</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="openRulesModal()"><i class="fas fa-scroll"></i> Ubah Rules</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="openRewardModal()"><i class="fas fa-gift"></i> Ubah Reward</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchPage(event, 'page-users')"><i class="fas fa-users"></i> Pengguna Terdaftar</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchPage(event, 'page-forgot')"><i class="fas fa-key"></i> Permintaan OTP / Reset</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchPage(event, 'page-pending')"><i class="fas fa-user-clock"></i> Pending Akun</a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchPage(event, 'page-withdraw')"><i class="fas fa-wallet"></i> Request Withdraw</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <a onclick="logout()" class="menu-link" style="color: var(--red-accent);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="admin-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <div>
+                        <h1 id="page-title">Dashboard Pengawasan</h1>
+                        <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">Kelola pendaftaran akun, transfer saldo ke user, permintaan OTP reset, dan instruksi penarikan dana realtime.</p>
+                    </div>
+                </div>
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <span style="font-size: 13px; font-weight: 600;">Admin Utama</span>
+                </div>
+            </div>
+
+            <!-- HALAMAN DASHBOARD OVERVIEW ADMIN -->
+            <div id="page-dashboard" class="tab-page active">
+                <div class="config-banner">
+                    <div>
+                        <h4 style="font-size: 15px; font-weight: 600;">Pengaturan Sistem & Komisi</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Sesuaikan aturan kerja mitra, kirim saldo manual ke pengguna, dan atur komisi reward secara langsung.</p>
+                    </div>
+                    <div class="config-actions">
+                        <button class="btn-config" style="background: rgba(245, 158, 11, 0.25); border-color: rgba(245, 158, 11, 0.5); color: var(--gold-accent);" onclick="openAdminSendMoneyModal()"><i class="fas fa-paper-plane"></i> Kirim Saldo ke User</button>
+                        <button class="btn-config" onclick="openRulesModal()"><i class="fas fa-edit"></i> Edit Rules</button>
+                        <button class="btn-config" onclick="openRewardModal()"><i class="fas fa-coins"></i> Edit Reward</button>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px; font-size: 16px; color: #fff;"><i class="fas fa-chart-line" style="margin-right: 8px;"></i> Ringkasan Finansial Perusahaan</h3>
+                <div class="stats-grid-adm" style="margin-bottom: 30px;">
+                    <div class="stat-card-adm">
+                        <div class="stat-title">Uang Masuk (Revenue)</div>
+                        <div class="stat-value" style="color: var(--green-accent);">Rp 850.000.000</div>
+                    </div>
+                    <div class="stat-card-adm">
+                        <div class="stat-title">Uang Keluar (Expense)</div>
+                        <div class="stat-value" style="color: var(--red-accent);">Rp 130.000.000</div>
+                    </div>
+                    <div class="stat-card-adm" style="border-color: rgba(245, 158, 11, 0.3);">
+                        <div class="stat-title">Total Balance</div>
+                        <div class="stat-value" style="color: #fff;">Rp 720.000.000</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 15px; font-size: 16px; color: #fff;"><i class="fas fa-tasks" style="margin-right: 8px;"></i> Antrian Operasional Realtime</h3>
+                <div class="stats-grid-adm">
+                    <div class="stat-card-adm clickable" onclick="switchPageById('page-users')">
+                        <div class="stat-title">Pendaftaran User</div>
+                        <div class="stat-value" id="adm-stat-users-count">0 User</div>
+                    </div>
+                    <div class="stat-card-adm clickable" onclick="switchPageById('page-forgot')">
+                        <div class="stat-title">Permintaan Reset OTP</div>
+                        <div class="stat-value" style="color: var(--red-accent);" id="adm-stat-forgot-count">0 Permintaan</div>
+                    </div>
+                    <div class="stat-card-adm clickable" onclick="switchPageById('page-pending')">
+                        <div class="stat-title">Pending Pembuatan Akun</div>
+                        <div class="stat-value" style="color: var(--gold-accent);" id="adm-stat-pending-count">0 Pengajuan</div>
+                    </div>
+                    <div class="stat-card-adm clickable" onclick="switchPageById('page-withdraw')">
+                        <div class="stat-title">Pending Withdraw</div>
+                        <div class="stat-value" style="color: var(--primary-accent);" id="adm-stat-withdraw-count">0 Permintaan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN PENGGUNA TERDAFTAR -->
+            <div id="page-users" class="tab-page">
+                <!-- KARTU FORM CEPAT KIRIM SALDO DI DASHBOARD ADMIN -->
+                <div class="card-table" style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.25);">
+                    <div class="section-title">
+                        <i class="fas fa-paper-plane" style="color: var(--gold-accent);"></i> Fitur Admin: Kirim / Tambah Saldo Langsung
+                    </div>
+                    <form onsubmit="handleAdminSendMoneySubmit(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: flex-end;">
+                        <div class="form-group-adm" style="margin-bottom:0;">
+                            <label>Pilih User Penerima</label>
+                            <select id="quick-send-target-user" required></select>
+                        </div>
+                        <div class="form-group-adm" style="margin-bottom:0;">
+                            <label>Nominal Saldo (Rp)</label>
+                            <input type="number" id="quick-send-amount" placeholder="Contoh: 50000" min="1" required>
+                        </div>
+                        <div class="form-group-adm" style="margin-bottom:0;">
+                            <button type="submit" class="btn-config" style="background: var(--gold-accent); color: #000; font-weight: 700; width: 100%; justify-content: center; padding: 11px;"><i class="fas fa-coins"></i> Transfer Saldo Sekarang</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-table">
+                    <div class="section-title">
+                        <i class="fas fa-user-plus" style="color: var(--green-accent);"></i> Pengguna Terdaftar & Saldo
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>No. Telepon</th>
+                                    <th>Saldo User Saat Ini</th>
+                                    <th>Tanggal Daftar</th>
+                                    <th>Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-users-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN FORGOT PASSWORD / OTP VERIFIKASI -->
+            <div id="page-forgot" class="tab-page">
+                <div class="card-table">
+                    <div class="section-title">
+                        <i class="fas fa-key" style="color: var(--red-accent);"></i> Permintaan Kode OTP Reset Password
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username User</th>
+                                    <th>No. Telepon WA</th>
+                                    <th>Kode OTP (6 Digit)</th>
+                                    <th>Waktu Permintaan</th>
+                                    <th>Status Verifikasi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-forgot-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN PENDING PEMBUATAN AKUN -->
+            <div id="page-pending" class="tab-page">
+                <div class="card-table">
+                    <div class="section-title">
+                        <i class="fas fa-clock" style="color: var(--gold-accent);"></i> Pending Pembuatan Akun Email
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username Pemohon</th>
+                                    <th>Jumlah Akun</th>
+                                    <th>Waktu Pengajuan</th>
+                                    <th>Aksi Akses</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-pending-account"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HALAMAN REQUEST WITHDRAW -->
+            <div id="page-withdraw" class="tab-page">
+                <div class="card-table">
+                    <div class="section-title">
+                        <i class="fas fa-money-bill-wave" style="color: var(--primary-accent);"></i> Permintaan Withdraw Saldo
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pemohon</th>
+                                    <th>Detail Rekening Tujuan</th>
+                                    <th>Nominal Penarikan</th>
+                                    <th>Konfirmasi Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-withdraw"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= 4. MODALS ADMIN ================= -->
+    <div class="modal-overlay" id="adminSendMoneyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 16px; color: #fff;"><i class="fas fa-paper-plane" style="color: var(--gold-accent); margin-right: 8px;"></i> Kirim Saldo Manual ke User</h3>
+                <i class="fas fa-times" style="cursor: pointer; color: var(--text-muted);" onclick="closeModal('adminSendMoneyModal')"></i>
+            </div>
+            <form onsubmit="handleAdminSendMoneyModalSubmit(event)">
+                <div class="form-group-adm">
+                    <label>Pilih User Tujuan</label>
+                    <select id="modal-send-target-user" required></select>
+                </div>
+                <div class="form-group-adm">
+                    <label>Nominal Transfer / Tambah Saldo (Rp)</label>
+                    <input type="number" id="modal-send-amount" placeholder="Masukkan Nominal Contoh: 100000" min="1000" required>
+                </div>
+                <button type="submit" style="width: 100%; padding: 12px; border-radius: 8px; border:none; background: var(--gold-accent); color: #000; cursor: pointer; font-weight: 700;"><i class="fas fa-check-circle"></i> Eksekusi Kirim Saldo</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 style="font-size: 16px; color: #fff;">Detail Pengajuan Akun Email</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);" id="modalUserTitle">Pemohon: -</p>
+                </div>
+                <i class="fas fa-times" style="cursor: pointer; color: var(--text-muted);" onclick="closeModal('userModal')"></i>
+            </div>
+            <div class="email-list-container" id="emailListContainer"></div>
+            <button onclick="closeModal('userModal')" style="width: 100%; padding: 10px; border-radius: 8px; border:none; background: var(--primary-accent); color: white; cursor: pointer; font-weight: 600;">Tutup Pop-Up</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 16px; color: #fff;"><i class="fas fa-scroll" style="color: var(--primary-accent); margin-right: 8px;"></i> Edit Rules Pekerjaan</h3>
+                <i class="fas fa-times" style="cursor: pointer; color: var(--text-muted);" onclick="closeModal('rulesModal')"></i>
+            </div>
+            <form onsubmit="saveRules(event)">
+                <div class="form-group-adm">
+                    <label>Aturan Pendaftaran & Pembuatan Akun (Gunakan Baris Baru per Aturan)</label>
+                    <textarea id="rulesText">Password wajib: sgsg1122
+Wajib ada unsur: nac
+Tahun lahir: 1990-2000
+Akun tidak boleh didaftarkan dengan nomor / email pemulihan
+Akun wajib baru dibuat (Fresh)
+Dilarang Double sell ke penampung lain
+Dilarang mengubah password
+Dilarang HackBack akun yang sudah disetor</textarea>
+                </div>
+                <button type="submit" style="width: 100%; padding: 10px; border-radius: 8px; border:none; background: var(--green-accent); color: white; cursor: pointer; font-weight: 600;"><i class="fas fa-save"></i> Simpan Rules Baru</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rewardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="font-size: 16px; color: #fff;"><i class="fas fa-gift" style="color: var(--gold-accent); margin-right: 8px;"></i> Edit Reward & Minimal Withdraw</h3>
+                <i class="fas fa-times" style="cursor: pointer; color: var(--text-muted);" onclick="closeModal('rewardModal')"></i>
+            </div>
+            <form onsubmit="saveReward(event)">
+                <div class="form-group-adm">
+                    <label>Komisi Reward Per Email (Rp)</label>
+                    <input type="number" id="rewardPerAcc" value="3500">
+                </div>
+                <div class="form-group-adm">
+                    <label>Minimal Penarikan Saldo / Withdraw (Rp)</label>
+                    <input type="number" id="minWithdraw" value="5000">
+                </div>
+                <button type="submit" style="width: 100%; padding: 10px; border-radius: 8px; border:none; background: var(--gold-accent); color: #000; cursor: pointer; font-weight: 700;"><i class="fas fa-save"></i> Perbarui Reward</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= 5. SYSTEM JAVASCRIPT ================= -->
+    <script>
+        const ADMIN_USER = "adm_x7K9vQ2";
+        const ADMIN_PASS = "V9#qL7!mZ2@rK8$p";
+
+        let currentUser = null;
+        let activeForgotPhone = null;
+
+        /* --- SINKRONISASI REALTIME LINTAS TAB / DEVICE --- */
+        const syncChannel = new BroadcastChannel('gmailjobID_realtime_sync');
+
+        function notifyDataChange(type = 'GENERAL_SYNC') {
+            syncChannel.postMessage({ type: type, timestamp: Date.now() });
+        }
+
+        syncChannel.onmessage = (event) => {
+            refreshActiveUI();
+        };
+
+        window.addEventListener('storage', (e) => {
+            refreshActiveUI();
+        });
+
+        // OTOMATIS JALAN SAAT HALAMAN DILOAD / REFRESH
+        window.addEventListener('DOMContentLoaded', () => {
+            checkSessionOnLoad();
+        });
+
+        function checkSessionOnLoad() {
+            const savedSession = localStorage.getItem('gmailjobID_active_session');
+            if (savedSession) {
+                currentUser = savedSession;
+                if (currentUser === "ADMIN") {
+                    showSection('admin-section');
+                    loadAdminData();
+                } else {
+                    document.getElementById('user-display').innerText = currentUser;
+                    document.getElementById('welcome-username').innerText = currentUser;
+                    showSection('dashboard-section');
+                    loadUserData();
+                }
+            } else {
+                showSection('auth-section');
+                showAuthPage('login-page');
+            }
+        }
+
+        function refreshActiveUI() {
+            if (currentUser === "ADMIN") {
+                loadAdminData();
+            } else if (currentUser) {
+                loadUserData();
+            }
+        }
+
+        function getSystemConfig() {
+            let config = JSON.parse(localStorage.getItem('gmailjobID_system_config'));
+            if (!config) {
+                config = {
+                    rewardPerAcc: 3500,
+                    minWithdraw: 5000,
+                    rules: [
+                        "Password wajib: sgsg1122",
+                        "Wajib ada unsur: nac",
+                        "Tahun lahir: 1990-2000",
+                        "Akun tidak boleh didaftarkan dengan nomor / email pemulihan",
+                        "Akun wajib baru dibuat (Fresh)",
+                        "Dilarang Double sell ke penampung lain",
+                        "Dilarang mengubah password",
+                        "Dilarang HackBack akun yang sudah disetor"
+                    ]
+                };
+                localStorage.setItem('gmailjobID_system_config', JSON.stringify(config));
+            }
+            return config;
+        }
+
+        function getUserBalance(username) {
+            let balances = JSON.parse(localStorage.getItem('mailjob_balances')) || {};
+            if (balances[username] === undefined) {
+                balances[username] = 0;
+                localStorage.setItem('mailjob_balances', JSON.stringify(balances));
+            }
+            return balances[username];
+        }
+
+        function setUserBalance(username, amount) {
+            let balances = JSON.parse(localStorage.getItem('mailjob_balances')) || {};
+            balances[username] = amount;
+            localStorage.setItem('mailjob_balances', JSON.stringify(balances));
+            notifyDataChange('BALANCE_UPDATE');
+        }
+
+        function formatRupiah(number) {
+            return 'Rp ' + (number || 0).toLocaleString('id-ID');
+        }
+
+        function showAuthPage(pageId) {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('register-page').classList.add('hidden');
+            document.getElementById('forgot-page').classList.add('hidden');
+
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.remove('hidden');
+            setTimeout(() => targetPage.classList.add('slide-up'), 10);
+
+            if (pageId === 'forgot-page') {
+                document.getElementById('form-forgot-step1').classList.remove('hidden');
+                document.getElementById('form-forgot-step2').classList.add('hidden');
+                document.getElementById('forgot-step-subtitle').innerText = "Masukkan nomor telepon yang terdaftar untuk verifikasi.";
+                document.getElementById('forgot-phone').value = '';
+                document.getElementById('forgot-otp').value = '';
+                document.getElementById('forgot-new-password').value = '';
+            }
+        }
+
+        /* --- FITUR KIRIM SALDO DARI ADMIN KE USER --- */
+        function populateAdminUserDropdowns() {
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            const quickSelect = document.getElementById('quick-send-target-user');
+            const modalSelect = document.getElementById('modal-send-target-user');
+
+            quickSelect.innerHTML = '<option value="" disabled selected>Pilih Username User</option>';
+            modalSelect.innerHTML = '<option value="" disabled selected>Pilih Username User</option>';
+
+            users.forEach(u => {
+                const bal = getUserBalance(u.username);
+                const optText = `${u.username} (Saldo: ${formatRupiah(bal)})`;
+                quickSelect.innerHTML += `<option value="${u.username}">${optText}</option>`;
+                modalSelect.innerHTML += `<option value="${u.username}">${optText}</option>`;
+            });
+        }
+
+        function executeAdminSendMoney(targetUsername, amount) {
+            if (!targetUsername || isNaN(amount) || amount <= 0) {
+                alert('Pilih pengguna dan masukkan nominal transfer yang valid!');
+                return false;
+            }
+
+            const currentBal = getUserBalance(targetUsername);
+            const newBal = currentBal + amount;
+            setUserBalance(targetUsername, newBal);
+
+            alert(`BERHASIL!\nSaldo sebesar ${formatRupiah(amount)} telah dikirim ke user @${targetUsername}.\nSaldo terbaru user: ${formatRupiah(newBal)}.`);
+            loadAdminData();
+            return true;
+        }
+
+        function handleAdminSendMoneySubmit(e) {
+            e.preventDefault();
+            const targetUsername = document.getElementById('quick-send-target-user').value;
+            const amount = parseInt(document.getElementById('quick-send-amount').value);
+
+            if (executeAdminSendMoney(targetUsername, amount)) {
+                document.getElementById('quick-send-amount').value = '';
+            }
+        }
+
+        function openAdminSendMoneyModal(selectedUser = '') {
+            populateAdminUserDropdowns();
+            if (selectedUser) {
+                document.getElementById('modal-send-target-user').value = selectedUser;
+            }
+            document.getElementById('adminSendMoneyModal').style.display = 'flex';
+        }
+
+        function handleAdminSendMoneyModalSubmit(e) {
+            e.preventDefault();
+            const targetUsername = document.getElementById('modal-send-target-user').value;
+            const amount = parseInt(document.getElementById('modal-send-amount').value);
+
+            if (executeAdminSendMoney(targetUsername, amount)) {
+                document.getElementById('modal-send-amount').value = '';
+                closeModal('adminSendMoneyModal');
+            }
+        }
+
+        /* --- FITUR OTP & RESET PASSWORD --- */
+        function generateOTP6Digit() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        function handleRequestOTP(e) {
+            e.preventDefault();
+            const phone = document.getElementById('forgot-phone').value.trim();
+
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            const user = users.find(u => u.phone === phone);
+
+            if (!user) {
+                alert('Nomor telepon/WhatsApp ini tidak terdaftar!');
+                return;
+            }
+
+            const otpCode = generateOTP6Digit();
+            activeForgotPhone = phone;
+
+            let forgotRequests = JSON.parse(localStorage.getItem('mailjob_forgot_requests')) || [];
+            
+            forgotRequests.unshift({
+                id: 'OTP-' + Date.now(),
+                username: user.username,
+                phone: phone,
+                otp: otpCode,
+                date: new Date().toLocaleString('id-ID'),
+                status: 'Pending'
+            });
+
+            localStorage.setItem('mailjob_forgot_requests', JSON.stringify(forgotRequests));
+            notifyDataChange('FORGOT_OTP');
+
+            alert(`Kode OTP 6 digit berhasil dibuat!\nSilakan cek Dashboard Admin pada menu "Permintaan OTP / Reset" untuk mengambil kodenya.`);
+
+            document.getElementById('form-forgot-step1').classList.add('hidden');
+            document.getElementById('form-forgot-step2').classList.remove('hidden');
+            document.getElementById('forgot-step-subtitle').innerText = `Masukkan kode verifikasi OTP 6 digit untuk user ${user.username}.`;
+        }
+
+        function handleResetPasswordSubmit(e) {
+            e.preventDefault();
+            const inputOTP = document.getElementById('forgot-otp').value.trim();
+            const newPassword = document.getElementById('forgot-new-password').value;
+
+            let forgotRequests = JSON.parse(localStorage.getItem('mailjob_forgot_requests')) || [];
+            let requestItem = forgotRequests.find(r => r.phone === activeForgotPhone && r.status === 'Pending' && r.otp === inputOTP);
+
+            if (!requestItem) {
+                alert('Kode OTP tidak valid atau sudah kedaluwarsa!');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            let user = users.find(u => u.username === requestItem.username);
+
+            if (user) {
+                user.password = newPassword;
+                localStorage.setItem('mailjob_users', JSON.stringify(users));
+
+                requestItem.status = 'Verified';
+                localStorage.setItem('mailjob_forgot_requests', JSON.stringify(forgotRequests));
+                notifyDataChange('PASSWORD_RESET');
+
+                alert('Password berhasil diperbarui! Silakan login dengan password baru.');
+                showAuthPage('login-page');
+            } else {
+                alert('Pengguna tidak ditemukan!');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+
+            if (username === ADMIN_USER) {
+                alert('Username ini dilindungi oleh sistem!');
+                return;
+            }
+
+            if (password !== confirm) {
+                alert('Konfirmasi password tidak cocok!');
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            if (users.some(u => u.username === username)) {
+                alert('Username sudah terdaftar!');
+                return;
+            }
+
+            if (users.some(u => u.phone === phone)) {
+                alert('Nomor telepon sudah digunakan!');
+                return;
+            }
+
+            users.push({ username, phone, password, regDate: new Date().toLocaleString('id-ID') });
+            localStorage.setItem('mailjob_users', JSON.stringify(users));
+            notifyDataChange('REGISTER_USER');
+
+            alert('Pendaftaran berhasil! Silakan login.');
+            showAuthPage('login-page');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (username === ADMIN_USER && password === ADMIN_PASS) {
+                currentUser = "ADMIN";
+                localStorage.setItem('gmailjobID_active_session', currentUser);
+                showSection('admin-section');
+                loadAdminData();
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            const user = users.find(u => u.username === username && u.password === password);
+
+            if (user) {
+                currentUser = user.username;
+                localStorage.setItem('gmailjobID_active_session', currentUser);
+                document.getElementById('user-display').innerText = currentUser;
+                document.getElementById('welcome-username').innerText = currentUser;
+
+                showSection('dashboard-section');
+                loadUserData();
+            } else {
+                alert('Username atau password salah!');
+            }
+        }
+
+        function showSection(sectionId) {
+            const authSec = document.getElementById('auth-section');
+            const dashSec = document.getElementById('dashboard-section');
+            const admSec = document.getElementById('admin-section');
+
+            authSec.classList.add('hidden');
+            dashSec.classList.add('hidden');
+            admSec.classList.add('hidden');
+
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden');
+            target.classList.add('fade-in');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('gmailjobID_active_session');
+            showSection('auth-section');
+            showAuthPage('login-page');
+        }
+
+        function loadUserData() {
+            updateUserBalanceDisplay();
+            renderSavedAccounts();
+            renderUserRules();
+            renderUserHomeStats();
+
+            const config = getSystemConfig();
+            document.getElementById('usr-reward-display').innerText = '+' + formatRupiah(config.rewardPerAcc);
+            document.getElementById('wd-amount').min = config.minWithdraw;
+            document.getElementById('wd-min-hint').innerText = `Minimal: ${formatRupiah(config.minWithdraw)}`;
+
+            resetSetoranForm();
+        }
+
+        function renderUserHomeStats() {
+            let submissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+            let mySubmissions = submissions.filter(s => s.username === currentUser);
+
+            let completedTasks = 0;
+            let totalIncome = 0;
+            let pendingAmount = 0;
+            let pendingEmailCount = 0;
+
+            mySubmissions.forEach(sub => {
+                if (sub.status === 'Approved') {
+                    completedTasks += sub.count;
+                    totalIncome += sub.totalReward;
+                } else if (sub.status === 'Pending') {
+                    pendingEmailCount += sub.count;
+                    pendingAmount += sub.totalReward;
+                }
+            });
+
+            const currentBal = getUserBalance(currentUser);
+
+            document.getElementById('usr-stat-completed').innerText = completedTasks;
+            document.getElementById('usr-stat-total-income').innerText = formatRupiah(totalIncome);
+            document.getElementById('usr-stat-available-balance').innerText = formatRupiah(currentBal);
+            document.getElementById('usr-stat-pending-amount').innerText = formatRupiah(pendingAmount);
+            document.getElementById('usr-stat-pending-count').innerText = `(${pendingEmailCount})`;
+        }
+
+        function updateUserBalanceDisplay() {
+            const bal = getUserBalance(currentUser);
+            document.getElementById('dash-balance-display').innerText = formatRupiah(bal);
+            document.getElementById('tab-balance-display').innerText = formatRupiah(bal);
+            renderUserHomeStats();
+        }
+
+        function renderUserRules() {
+            const config = getSystemConfig();
+            const containerSetoran = document.getElementById('usr-rules-container');
+            const containerTab = document.getElementById('usr-rules-tab-container');
+
+            let html = '';
+            config.rules.forEach(rule => {
+                let formattedRule = rule;
+                if (rule.includes(':')) {
+                    let parts = rule.split(':');
+                    formattedRule = `${parts[0]}: <span class="highlight-badge">${parts.slice(1).join(':').trim()}</span>`;
+                }
+                html += `<div class="rule-item"><i class="far fa-check-circle" style="color: #5c6bc0; margin-top: 2px;"></i> <div>${formattedRule}</div></div>`;
+            });
+
+            if (containerSetoran) containerSetoran.innerHTML = html;
+            if (containerTab) containerTab.innerHTML = html;
+        }
+
+        function switchDashboardTab(tabName, element) {
+            const links = document.querySelectorAll('.bottom-nav .nav-link');
+            links.forEach(link => link.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            document.getElementById('tab-beranda').classList.add('hidden');
+            document.getElementById('tab-setoran').classList.add('hidden');
+            document.getElementById('tab-rules').classList.add('hidden');
+            document.getElementById('tab-saldo').classList.add('hidden');
+            document.getElementById('tab-riwayat').classList.add('hidden');
+
+            if (tabName === 'rules') {
+                document.getElementById('tab-rules').classList.remove('hidden');
+                renderUserRules();
+            } else if (tabName === 'beranda') {
+                document.getElementById('tab-beranda').classList.remove('hidden');
+                renderUserHomeStats();
+            } else if (tabName === 'setoran') {
+                document.getElementById('tab-setoran').classList.remove('hidden');
+                renderUserRules();
+            } else if (tabName === 'saldo') {
+                document.getElementById('tab-saldo').classList.remove('hidden');
+                updateUserBalanceDisplay();
+                renderSavedAccounts();
+            } else if (tabName === 'riwayat') {
+                document.getElementById('tab-riwayat').classList.remove('hidden');
+                renderUserPendingHistory();
+                renderUserWithdrawHistory();
+            }
+        }
+
+        function switchRiwayatSubTab(type) {
+            const btnSetoran = document.getElementById('btn-sub-setoran');
+            const btnWithdraw = document.getElementById('btn-sub-withdraw');
+            const viewSetoran = document.getElementById('sub-riwayat-setoran');
+            const viewWithdraw = document.getElementById('sub-riwayat-withdraw');
+
+            if (type === 'setoran') {
+                btnSetoran.classList.add('active');
+                btnWithdraw.classList.remove('active');
+                viewSetoran.classList.remove('hidden');
+                viewWithdraw.classList.add('hidden');
+            } else if (type === 'withdraw') {
+                btnWithdraw.classList.add('active');
+                btnSetoran.classList.remove('active');
+                viewWithdraw.classList.remove('hidden');
+                viewSetoran.classList.add('hidden');
+            }
+        }
+
+        function switchToSaldoTab() {
+            const saldoNav = document.getElementById('nav-link-saldo');
+            switchDashboardTab('saldo', saldoNav);
+        }
+
+        function handleEmailInput(element) {
+            const container = document.getElementById('email-inputs-container');
+            const allInputs = Array.from(container.querySelectorAll('.setoran-email-input'));
+            const lastInput = allInputs[allInputs.length - 1];
+
+            if (lastInput.value.trim() !== '') {
+                addNewEmailInputRow(allInputs.length + 1);
+            }
+            validateDuplicatesAndCalculate();
+        }
+
+        function addNewEmailInputRow(indexNumber) {
+            const container = document.getElementById('email-inputs-container');
+            const newRow = document.createElement('div');
+            newRow.className = 'email-row';
+            newRow.innerHTML = `
+                <div class="input-box">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="setoran-email-input" placeholder="Masukkan Email Ke-${indexNumber}" oninput="handleEmailInput(this)">
+                </div>
+                <div class="error-tag"><i class="fas fa-exclamation-circle"></i> Email ini sama/duplikat dengan kolom lain</div>
+            `;
+            container.appendChild(newRow);
+        }
+
+        function validateDuplicatesAndCalculate() {
+            const container = document.getElementById('email-inputs-container');
+            const rows = Array.from(container.querySelectorAll('.email-row'));
+            const emailValues = [];
+            let duplicateFound = false;
+            let validEmailCount = 0;
+            const config = getSystemConfig();
+
+            rows.forEach((row) => {
+                const input = row.querySelector('.setoran-email-input');
+                const errorTag = row.querySelector('.error-tag');
+                const val = input.value.trim().toLowerCase();
+
+                if (val !== '') {
+                    if (emailValues.includes(val)) {
+                        input.classList.add('is-invalid');
+                        errorTag.style.display = 'block';
+                        duplicateFound = true;
+                    } else {
+                        input.classList.remove('is-invalid');
+                        errorTag.style.display = 'none';
+                        emailValues.push(val);
+                        validEmailCount++;
+                    }
+                } else {
+                    input.classList.remove('is-invalid');
+                    errorTag.style.display = 'none';
+                }
+            });
+
+            document.getElementById('valid-account-count').innerText = `${validEmailCount} Akun`;
+            document.getElementById('total-reward-calculated').innerText = formatRupiah(validEmailCount * config.rewardPerAcc);
+
+            return { duplicateFound, validEmailCount, emails: emailValues };
+        }
+
+        function handleFormSetoranSubmit(e) {
+            e.preventDefault();
+            const { duplicateFound, validEmailCount, emails } = validateDuplicatesAndCalculate();
+            const config = getSystemConfig();
+
+            if (duplicateFound) {
+                alert('Terdapat email duplikat! Silakan periksa kolom berwarna merah.');
+                return;
+            }
+
+            if (validEmailCount === 0) {
+                alert('Silakan masukkan minimal 1 email!');
+                return;
+            }
+
+            if (confirm('Apakah email yang disetor sudah sesuai dengan aturan?')) {
+                const totalReward = validEmailCount * config.rewardPerAcc;
+                const newSubmission = {
+                    id: 'ACC-' + Date.now(),
+                    username: currentUser,
+                    date: new Date().toLocaleString('id-ID'),
+                    emails: emails,
+                    count: validEmailCount,
+                    totalReward: totalReward,
+                    status: 'Pending'
+                };
+
+                let globalSubmissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+                globalSubmissions.unshift(newSubmission);
+                localStorage.setItem('mailjob_submissions', JSON.stringify(globalSubmissions));
+                notifyDataChange('NEW_SETORAN');
+
+                alert('Setoran dikirim! Menunggu verifikasi Admin.');
+                resetSetoranForm();
+                renderUserHomeStats();
+                switchDashboardTab('riwayat', document.getElementById('nav-link-riwayat'));
+                switchRiwayatSubTab('setoran');
+            }
+        }
+
+        function resetSetoranForm() {
+            const container = document.getElementById('email-inputs-container');
+            container.innerHTML = `
+                <div class="email-row">
+                    <div class="input-box">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" class="setoran-email-input" placeholder="Masukkan Email Ke-1" oninput="handleEmailInput(this)" required>
+                    </div>
+                    <div class="error-tag"><i class="fas fa-exclamation-circle"></i> Email ini duplikat</div>
+                </div>
+            `;
+            validateDuplicatesAndCalculate();
+        }
+
+        function renderUserPendingHistory() {
+            let submissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+            let mySubmissions = submissions.filter(s => s.username === currentUser);
+            const container = document.getElementById('pending-history-list');
+
+            if (mySubmissions.length === 0) {
+                container.innerHTML = '<div style="font-size:12px; color:#888; text-align:center; padding:15px;">Belum ada riwayat setoran email.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            mySubmissions.forEach((item) => {
+                let badgeClass = item.status === 'Approved' ? 'status-badge-success' : (item.status === 'Rejected' ? 'status-badge-danger' : 'status-badge-pending');
+                let statusText = item.status === 'Approved' ? 'Disetujui' : (item.status === 'Rejected' ? 'Ditolak' : 'Pending Verification');
+                
+                container.innerHTML += `
+                    <div class="history-item">
+                        <div class="header-h">
+                            <span><i class="far fa-clock"></i> ${item.date}</span>
+                            <span class="${badgeClass}">${statusText}</span>
+                        </div>
+                        <div style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px;">Setoran ${item.count} Akun Email</div>
+                        <div style="font-size: 11px; color: #666; word-break: break-all; margin-bottom: 8px;">${item.emails.join(', ')}</div>
+                        <div style="font-size: 12px; color: #25D366; font-weight: 700;">Estimasi Saldo: +${formatRupiah(item.totalReward)}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderUserWithdrawHistory() {
+            let withdraws = JSON.parse(localStorage.getItem('mailjob_withdraws')) || [];
+            let myWithdraws = withdraws.filter(w => w.username === currentUser);
+            const container = document.getElementById('withdraw-history-list');
+
+            if (myWithdraws.length === 0) {
+                container.innerHTML = '<div style="font-size:12px; color:#888; text-align:center; padding:15px;">Belum ada riwayat penarikan saldo.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            myWithdraws.forEach((item) => {
+                let badgeClass = item.status === 'Approved' ? 'status-badge-success' : (item.status === 'Rejected' ? 'status-badge-danger' : 'status-badge-pending');
+                let statusText = item.status === 'Approved' ? 'Berhasil' : (item.status === 'Rejected' ? 'Ditolak' : 'Proses Admin');
+
+                container.innerHTML += `
+                    <div class="history-item">
+                        <div class="header-h">
+                            <span><i class="far fa-clock"></i> ${item.date}</span>
+                            <span class="${badgeClass}">${statusText}</span>
+                        </div>
+                        <div style="font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px;">Penarikan Saldo</div>
+                        <div style="font-size: 11px; color: #666; margin-bottom: 8px;">Tujuan: <strong>${item.targetAccount}</strong></div>
+                        <div style="font-size: 13px; color: #e53935; font-weight: 700;">-${formatRupiah(item.amount)}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function handleSaveAccount(e) {
+            e.preventDefault();
+            let accounts = JSON.parse(localStorage.getItem('saved_accounts_' + currentUser)) || [];
+            if (accounts.length >= 3) {
+                alert('Maksimal 3 Rekening tersimpan!');
+                return;
+            }
+
+            const method = document.getElementById('acc-method').value;
+            const number = document.getElementById('acc-number').value.trim();
+            const holder = document.getElementById('acc-holder').value.trim();
+
+            accounts.push({ id: Date.now(), method, number, holder });
+            localStorage.setItem('saved_accounts_' + currentUser, JSON.stringify(accounts));
+
+            alert('Rekening tersimpan!');
+            document.getElementById('acc-method').value = '';
+            document.getElementById('acc-number').value = '';
+            document.getElementById('acc-holder').value = '';
+            renderSavedAccounts();
+        }
+
+        function renderSavedAccounts() {
+            let accounts = JSON.parse(localStorage.getItem('saved_accounts_' + currentUser)) || [];
+            const container = document.getElementById('accounts-list-container');
+            const selectWd = document.getElementById('wd-account-select');
+            const badge = document.getElementById('account-count-badge');
+
+            badge.innerText = `(${accounts.length}/3)`;
+            container.innerHTML = '';
+            selectWd.innerHTML = '';
+
+            if (accounts.length === 0) {
+                container.innerHTML = '<div style="font-size:12px; color:#888; text-align:center; padding:10px;">Belum ada rekening tersimpan.</div>';
+                selectWd.innerHTML = '<option value="" disabled selected>Belum ada rekening</option>';
+                return;
+            }
+
+            accounts.forEach((acc) => {
+                container.innerHTML += `
+                    <div class="account-item">
+                        <div class="account-info">
+                            <strong>${acc.method} - ${acc.number}</strong>
+                            <span>a.n. ${acc.holder}</span>
+                        </div>
+                        <button class="btn-delete-acc" onclick="deleteAccount(${acc.id})"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                selectWd.innerHTML += `<option value="${acc.id}">${acc.method} - ${acc.number} (${acc.holder})</option>`;
+            });
+        }
+
+        function deleteAccount(id) {
+            let accounts = JSON.parse(localStorage.getItem('saved_accounts_' + currentUser)) || [];
+            accounts = accounts.filter(acc => acc.id !== id);
+            localStorage.setItem('saved_accounts_' + currentUser, JSON.stringify(accounts));
+            renderSavedAccounts();
+        }
+
+        function handleWithdraw(e) {
+            e.preventDefault();
+            const amount = parseInt(document.getElementById('wd-amount').value);
+            const accountSelectId = document.getElementById('wd-account-select').value;
+            const currentBal = getUserBalance(currentUser);
+            const config = getSystemConfig();
+
+            if (!accountSelectId) { alert('Pilih rekening tujuan!'); return; }
+            if (amount < config.minWithdraw) { alert(`Minimal penarikan adalah ${formatRupiah(config.minWithdraw)}!`); return; }
+            if (amount > currentBal) { alert('Saldo Anda tidak cukup!'); return; }
+
+            let accounts = JSON.parse(localStorage.getItem('saved_accounts_' + currentUser)) || [];
+            let targetAcc = accounts.find(acc => acc.id == accountSelectId);
+            let targetText = targetAcc ? `${targetAcc.method} - ${targetAcc.number} (${targetAcc.holder})` : 'Rekening Tidak Ditemukan';
+
+            setUserBalance(currentUser, currentBal - amount);
+            updateUserBalanceDisplay();
+
+            const newWithdraw = {
+                id: 'WD-' + Date.now(),
+                username: currentUser,
+                date: new Date().toLocaleString('id-ID'),
+                amount: amount,
+                targetAccount: targetText,
+                status: 'Pending'
+            };
+
+            let withdraws = JSON.parse(localStorage.getItem('mailjob_withdraws')) || [];
+            withdraws.unshift(newWithdraw);
+            localStorage.setItem('mailjob_withdraws', JSON.stringify(withdraws));
+            notifyDataChange('NEW_WITHDRAW');
+
+            alert(`Permintaan penarikan ${formatRupiah(amount)} dikirim ke Admin!`);
+            document.getElementById('wd-amount').value = '';
+        }
+
+        function copyEmailText() {
+            const text = document.getElementById('sample-email-text').innerText;
+            navigator.clipboard.writeText(text);
+            alert('Contoh email disalin!');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+
+        function switchPage(event, pageId) {
+            document.querySelectorAll('.tab-page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            if(event) event.currentTarget.classList.add('active');
+            updatePageTitle(pageId);
+
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+
+        function switchPageById(pageId) {
+            document.querySelectorAll('.tab-page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            const menuMap = { 'page-users': 4, 'page-forgot': 5, 'page-pending': 6, 'page-withdraw': 7 };
+            const links = document.querySelectorAll('.menu-link');
+            if(menuMap[pageId]) links[menuMap[pageId]].classList.add('active');
+            updatePageTitle(pageId);
+        }
+
+        function updatePageTitle(pageId) {
+            const titleMap = {
+                'page-dashboard': 'Dashboard Pengawasan',
+                'page-users': 'Daftar Pengguna Terdaftar & Kirim Saldo',
+                'page-forgot': 'Permintaan OTP Reset Password',
+                'page-pending': 'Verifikasi Pending Akun Email',
+                'page-withdraw': 'Permintaan Withdraw Saldo'
+            };
+            if(titleMap[pageId]) document.getElementById('page-title').innerText = titleMap[pageId];
+        }
+
+        function loadAdminData() {
+            populateAdminUserDropdowns();
+            renderAdminDashboardStats();
+            renderAdminUsersTable();
+            renderAdminForgotTable();
+            renderAdminPendingAccounts();
+            renderAdminWithdrawRequests();
+        }
+
+        function renderAdminDashboardStats() {
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            let submissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+            let withdraws = JSON.parse(localStorage.getItem('mailjob_withdraws')) || [];
+            let forgotRequests = JSON.parse(localStorage.getItem('mailjob_forgot_requests')) || [];
+
+            let pendingSub = submissions.filter(s => s.status === 'Pending');
+            let pendingWd = withdraws.filter(w => w.status === 'Pending');
+            let pendingForgot = forgotRequests.filter(f => f.status === 'Pending');
+
+            document.getElementById('adm-stat-users-count').innerText = `${users.length} User`;
+            document.getElementById('adm-stat-forgot-count').innerText = `${pendingForgot.length} Permintaan`;
+            document.getElementById('adm-stat-pending-count').innerText = `${pendingSub.length} Pengajuan`;
+            document.getElementById('adm-stat-withdraw-count').innerText = `${pendingWd.length} Permintaan`;
+        }
+
+        function renderAdminUsersTable() {
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            const tbody = document.getElementById('table-users-body');
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada pengguna terdaftar</td></tr>';
+                return;
+            }
+
+            users.forEach(u => {
+                let userBal = getUserBalance(u.username);
+                tbody.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar-small"><i class="fas fa-user"></i></div>
+                                ${u.username}
+                            </div>
+                        </td>
+                        <td><strong style="color: var(--gold-accent);">${u.phone || '-'}</strong></td>
+                        <td><strong style="color: var(--green-accent);">${formatRupiah(userBal)}</strong></td>
+                        <td>${u.regDate || 'Baru Saja'}</td>
+                        <td>
+                            <button class="btn-act btn-send-money" onclick="openAdminSendMoneyModal('${u.username}')"><i class="fas fa-paper-plane"></i> Kirim Saldo</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderAdminForgotTable() {
+            let forgotRequests = JSON.parse(localStorage.getItem('mailjob_forgot_requests')) || [];
+            const tbody = document.getElementById('table-forgot-body');
+            tbody.innerHTML = '';
+
+            if (forgotRequests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">Belum ada permintaan reset OTP.</td></tr>';
+                return;
+            }
+
+            forgotRequests.forEach((req) => {
+                let badgeClass = req.status === 'Verified' ? 'badge-success' : 'badge-warning';
+                let statusText = req.status === 'Verified' ? 'Terverifikasi' : 'Menunggu User Input';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar-small"><i class="fas fa-key"></i></div>
+                                ${req.username}
+                            </div>
+                        </td>
+                        <td><strong style="color: var(--gold-accent);">${req.phone}</strong></td>
+                        <td><span class="otp-code-badge">${req.otp}</span></td>
+                        <td>${req.date}</td>
+                        <td><span class="badge ${badgeClass}">${statusText}</span></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function renderAdminPendingAccounts() {
+            let submissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+            const tbody = document.getElementById('table-pending-account');
+            tbody.innerHTML = '';
+
+            let pendingItems = submissions.filter(s => s.status === 'Pending');
+
+            if (pendingItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Tidak ada antrian setoran email.</td></tr>';
+                return;
+            }
+
+            pendingItems.forEach((sub) => {
+                let emailsFormatted = JSON.stringify(sub.emails.map(e => ({ email: e, pass: 'sgsg1122' }))).replace(/"/g, '&quot;');
+                tbody.innerHTML += `
+                    <tr id="sub-row-${sub.id}">
+                        <td class="clickable-row" onclick="showMultiUserDetail('${sub.username}', ${emailsFormatted})">
+                            <div class="user-cell">
+                                <div class="user-avatar-small"><i class="fas fa-id-card"></i></div>
+                                ${sub.username} <i class="fas fa-eye" style="font-size: 11px; color: var(--gold-accent); margin-left: 5px;"></i>
+                            </div>
+                        </td>
+                        <td><span class="badge badge-success">${sub.count} Akun</span></td>
+                        <td>${sub.date}</td>
+                        <td>
+                            <div class="btn-action-group">
+                                <button class="btn-act btn-approve" onclick="processAdminAccount('${sub.id}', true)"><i class="fas fa-check"></i> ACC (+${formatRupiah(sub.totalReward)})</button>
+                                <button class="btn-act btn-reject" onclick="processAdminAccount('${sub.id}', false)"><i class="fas fa-times"></i> Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function processAdminAccount(submissionId, isApproved) {
+            let submissions = JSON.parse(localStorage.getItem('mailjob_submissions')) || [];
+            let item = submissions.find(s => s.id === submissionId);
+
+            if (item) {
+                item.status = isApproved ? 'Approved' : 'Rejected';
+                localStorage.setItem('mailjob_submissions', JSON.stringify(submissions));
+
+                if (isApproved) {
+                    let currentBal = getUserBalance(item.username);
+                    setUserBalance(item.username, currentBal + item.totalReward);
+                }
+
+                notifyDataChange('ADMIN_PROCESSED_SETORAN');
+                alert(isApproved ? 'Setoran disetujui & saldo dikreditkan ke user!' : 'Setoran ditolak!');
+                loadAdminData();
+            }
+        }
+
+        function renderAdminWithdrawRequests() {
+            let withdraws = JSON.parse(localStorage.getItem('mailjob_withdraws')) || [];
+            const tbody = document.getElementById('table-withdraw');
+            tbody.innerHTML = '';
+
+            let pendingWd = withdraws.filter(w => w.status === 'Pending');
+
+            if (pendingWd.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Tidak ada antrian permintaan withdraw.</td></tr>';
+                return;
+            }
+
+            pendingWd.forEach((wd) => {
+                tbody.innerHTML += `
+                    <tr id="wd-row-${wd.id}">
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-avatar-small"><i class="fas fa-wallet"></i></div>
+                                ${wd.username}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="bank-info">
+                                <span class="bank-name">${wd.targetAccount}</span>
+                            </div>
+                        </td>
+                        <td><strong style="color: var(--gold-accent);">${formatRupiah(wd.amount)}</strong></td>
+                        <td>
+                            <div class="btn-action-group">
+                                <button class="btn-act btn-approve" onclick="processAdminWithdraw('${wd.id}', true)"><i class="fas fa-check"></i> Transfer Selesai</button>
+                                <button class="btn-act btn-reject" onclick="processAdminWithdraw('${wd.id}', false)"><i class="fas fa-times"></i> Tolak & Refund</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function processAdminWithdraw(withdrawId, isApproved) {
+            let withdraws = JSON.parse(localStorage.getItem('mailjob_withdraws')) || [];
+            let item = withdraws.find(w => w.id === withdrawId);
+
+            if (item) {
+                item.status = isApproved ? 'Approved' : 'Rejected';
+                localStorage.setItem('mailjob_withdraws', JSON.stringify(withdraws));
+
+                if (!isApproved) {
+                    let currentBal = getUserBalance(item.username);
+                    setUserBalance(item.username, currentBal + item.amount);
+                }
+
+                notifyDataChange('ADMIN_PROCESSED_WITHDRAW');
+                alert(isApproved ? 'Penarikan telah dikonfirmasi disetujui!' : 'Penarikan ditolak dan saldo dikembalikan ke user.');
+                loadAdminData();
+            }
+        }
+
+        function openRulesModal() {
+            const config = getSystemConfig();
+            document.getElementById('rulesText').value = config.rules.join('\n');
+            document.getElementById('rulesModal').style.display = 'flex';
+        }
+
+        function saveRules(e) {
+            e.preventDefault();
+            const text = document.getElementById('rulesText').value;
+            const rulesArray = text.split('\n').filter(r => r.trim() !== '');
+
+            let config = getSystemConfig();
+            config.rules = rulesArray;
+            localStorage.setItem('gmailjobID_system_config', JSON.stringify(config));
+            notifyDataChange('RULES_UPDATED');
+
+            alert('Aturan/Rules sistem berhasil diperbarui!');
+            closeModal('rulesModal');
+            
+            // Refresh lansung jika admin berada di antarmuka yang sama
+            if (currentUser && currentUser !== "ADMIN") {
+                renderUserRules();
+            }
+        }
+
+        function openRewardModal() {
+            const config = getSystemConfig();
+            document.getElementById('rewardPerAcc').value = config.rewardPerAcc;
+            document.getElementById('minWithdraw').value = config.minWithdraw;
+            document.getElementById('rewardModal').style.display = 'flex';
+        }
+
+        function saveReward(e) {
+            e.preventDefault();
+            const rewardAcc = parseInt(document.getElementById('rewardPerAcc').value);
+            const minWd = parseInt(document.getElementById('minWithdraw').value);
+
+            let config = getSystemConfig();
+            config.rewardPerAcc = rewardAcc;
+            config.minWithdraw = minWd;
+            localStorage.setItem('gmailjobID_system_config', JSON.stringify(config));
+            notifyDataChange('REWARD_UPDATED');
+
+            alert('Nominal Reward & Min Withdraw berhasil diperbarui!');
+            closeModal('rewardModal');
+        }
+
+        function showMultiUserDetail(username, accountArray) {
+            let users = JSON.parse(localStorage.getItem('mailjob_users')) || [];
+            let userInfo = users.find(u => u.username === username);
+            let phoneStr = userInfo && userInfo.phone ? ` | No. Telp: ${userInfo.phone}` : '';
+
+            document.getElementById('modalUserTitle').innerText = 'Pemohon: ' + username + phoneStr + ' (' + accountArray.length + ' Akun)';
+            const container = document.getElementById('emailListContainer');
+            container.innerHTML = '';
+
+            accountArray.forEach((acc, index) => {
+                container.innerHTML += `
+                    <div class="account-item-card">
+                        <div class="acc-detail">
+                            <span style="font-weight: 600; color: #fff;">${acc.email}</span>
+                            <span style="color: var(--text-muted); font-size: 12px;">Pass: ${acc.pass}</span>
+                        </div>
+                        <div class="acc-num">#${index + 1}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
